@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Akarizz — Free Telegram Channels</title>
+  <meta name="description" content="Akarizz ဇာတ်ကား၊ ဇာတ်လမ်းတွဲ၊ Anime နှင့် ကြည့်နည်းရှာနည်း Telegram Free Channel လင့်ခ်များ" />
+  <style>
+    :root {
+      --bg-1: #0d0718;
+      --bg-2: #1c0d2e;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(244, 196, 48, 0.22);
+      --gold: #f4c430;
+      --gold-soft: rgba(244, 196, 48, 0.14);
+      --text: #f8f5ff;
+      --muted: #bfb4d4;
+      --success: #22c55e;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(245, 158, 11, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Pyidaungsu", "Noto Sans Myanmar", "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(244, 196, 48, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.22), transparent 45%),
+        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 40px;
+      line-height: 1.55;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    /* TikTok / In-App Browser Warning Banner */
+    .inapp-banner {
+      display: none;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: #fde68a;
+    }
+    .inapp-banner.show {
+      display: block;
+    }
+    .inapp-banner strong {
+      color: #fff;
+    }
+
+    /* Profile Header */
+    .profile {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .avatar {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 2.5px solid var(--gold);
+      background: radial-gradient(circle at 30% 30%, #2d1452, #120822);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      box-shadow: 0 8px 28px rgba(244, 196, 48, 0.22);
+      overflow: hidden;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .brand-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #fff;
+    }
+    .brand-name span {
+      color: var(--gold);
+    }
+    .bio {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Link Cards */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .card.featured {
+      background: linear-gradient(135deg, rgba(244, 196, 48, 0.16), rgba(139, 92, 246, 0.12));
+      border-color: rgba(244, 196, 48, 0.6);
+      box-shadow: 0 6px 22px rgba(244, 196, 48, 0.12);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(244, 196, 48, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      flex-shrink: 0;
+    }
+    .card-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #1a0d2e;
+    }
+    .badge.adult {
+      background: #dc2626;
+      color: #fff;
+    }
+    .badge.guide {
+      background: rgba(139, 92, 246, 0.35);
+      color: #ede9fe;
+    }
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .handle-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--gold);
+      background: rgba(244, 196, 48, 0.1);
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+
+    /* Action Buttons */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn-open {
+      background: linear-gradient(135deg, #f4c430, #e5a916);
+      color: #160a26;
+    }
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      min-width: 96px;
+    }
+    .btn-copy.copied {
+      background: rgba(34, 197, 94, 0.22);
+      border-color: var(--success);
+      color: #bbf7d0;
+    }
+
+    /* Help Box */
+    .help-box {
+      margin-top: 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .help-box h3 {
+      font-size: 13.5px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .help-box ol {
+      padding-left: 18px;
+    }
+    .help-box li {
+      margin-bottom: 4px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 12px;
+      color: rgba(191, 180, 212, 0.6);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(90px);
+      background: #171026;
+      color: #fff;
+      border: 1px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      text-align: center;
+      max-width: 92vw;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- TikTok In-App Browser တွင် ဖွင့်ပါက အလိုအလျောက် ပေါ်မည့် သတိပေးချက် -->
+    <div id="inappBanner" class="inapp-banner">
+      ⚠️ <strong>TikTok ထဲကနေ Telegram တန်းမပွင့်ရင်</strong> ညာဘက်အပေါ် <strong>⋯</strong> ကိုနှိပ်ပြီး
+      <strong>Open in browser</strong> နဲ့ ဖွင့်ပါ — သို့မဟုတ် အောက်က <strong>📋 Copy</strong> နှိပ်ပြီး Telegram Search မှာ Paste ချရှာပါ။
+    </div>
+
+    <header class="profile">
+      <div id="avatarBox" class="avatar">🎬</div>
+      <h1 id="brandName" class="brand-name"></h1>
+      <p id="brandBio" class="bio"></p>
+    </header>
+
+    <section id="linkList" class="links"></section>
+
+    <section class="help-box">
+      <h3>💡 VPN မဖွင့်ဘဲ Telegram ဝင်နည်း</h3>
+      <ol>
+        <li><strong>✈️ Telegram ဖွင့်ရန်</strong> ခလုတ်ကို နှိပ်ပါ (Telegram App တိုက်ရိုက်ပွင့်ပါမည်)။</li>
+        <li>တကယ်လို့ ဖုန်း Browser က မဖွင့်ပေးရင် <strong>📋 Copy</strong> ကို နှိပ်ပါ။</li>
+        <li>Telegram App ဖွင့် ➔ အပေါ်ညာဘက် 🔍 Search မှာ Paste ချပြီး တန်းဝင်နိုင်ပါပြီ။</li>
+      </ol>
+    </section>
+
+    <footer class="footer" id="footerText"></footer>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // ⚙️ CONFIG — စာသား သို့မဟုတ် Username ပြင်ချင်ရင် ဒီနေရာပဲ ပြင်ပါ
+    // =========================================================================
+    const CONFIG = {
+      brandTitle: "Akarizz",
+      brandHighlight: "Free Channels",
+      bio: "မြန်မာစာတန်းထိုး ရုပ်ရှင်၊ ဇာတ်လမ်းတွဲနှင့် Anime Free Channel များ 🎬\nVPN မလိုဘဲ Telegram App တိုက်ရိုက်ဖွင့်နိုင်ပါသည်",
+      // Logo ပုံထည့်ချင်ရင် Repo ထဲ logo.jpg တင်ပြီး "./logo.jpg" လို့ ရေးပါ
+      logoUrl: "",
+      footer: "© Akarizz • Official Free Channels",
+      links: [
+        {
+          icon: "🎬",
+          title: "ဇာတ်ကားများကြည့်ရန်",
+          badge: "FREE",
+          badgeClass: "",
+          subtitle: "မြန်မာစာတန်းထိုး ရုပ်ရှင်ဇာတ်ကားများ",
+          username: "akarizzmovie",
+          featured: true
+        },
+        {
+          icon: "📺",
+          title: "ဇာတ်လမ်းတွဲများကြည့်ရန်",
+          badge: "FREE",
+          badgeClass: "",
+          subtitle: "မြန်မာစာတန်းထိုး ဇာတ်လမ်းတွဲများ",
+          username: "akarizzseries",
+          featured: false
+        },
+        {
+          icon: "🔞",
+          title: "လူကြီးကားများကြည့်ရန်",
+          badge: "18+",
+          badgeClass: "adult",
+          subtitle: "အရွယ်ရောက်ပြီးသူများအတွက် သီးသန့် Channel",
+          username: "akarizzadult2",
+          featured: false
+        },
+        {
+          icon: "⛩️",
+          title: "Anime များ ကြည့်ရန်",
+          badge: "FREE",
+          badgeClass: "",
+          subtitle: "Anime ဇာတ်ကားနှင့် စီးရီးများ",
+          username: "akarizzanime",
+          featured: false
+        },
+        {
+          icon: "📖",
+          title: "ကြည့်နည်းရှာနည်းကြည့်ရန်",
+          badge: "GUIDE",
+          badgeClass: "guide",
+          subtitle: "ဇာတ်ကားရှာနည်းနှင့် ကြည့်ရှုနည်း လမ်းညွှန်",
+          username: "akarizzcinema",
+          featured: false
+        }
+      ]
+    };
+    // =========================================================================
+
+    // TikTok / Facebook / Instagram In-App Browser စစ်ဆေးခြင်း
+    const ua = navigator.userAgent || "";
+    if (/TikTok|BytedanceWebview|musical_ly|FBAN|FBAV|Instagram/i.test(ua)) {
+      document.getElementById("inappBanner").classList.add("show");
+    }
+
+    // Header & Logo ဖြည့်သွင်းခြင်း
+    const avatarBox = document.getElementById("avatarBox");
+    if (CONFIG.logoUrl) {
+      avatarBox.innerHTML = `<img src="${CONFIG.logoUrl}" alt="Logo" />`;
+    }
+    document.getElementById("brandName").innerHTML =
+      `${CONFIG.brandTitle} <span>${CONFIG.brandHighlight}</span>`;
+    document.getElementById("brandBio").innerHTML = CONFIG.bio.replace(/\n/g, "<br>");
+    document.getElementById("footerText").textContent = CONFIG.footer;
+
+    // Toast ပြသခြင်း
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    // Clipboard Copy (TikTok WebView မှာပါ အလုပ်လုပ်မည့် Fallback ပါဝင်)
+    function copyText(text, btn) {
+      const onDone = () => {
+        const prev = btn.textContent;
+        btn.textContent = "✅ Copied";
+        btn.classList.add("copied");
+        showToast(`✅ ${text} ကို Copy ကူးပြီးပါပြီ — Telegram Search မှာ Paste ချရှာပါ`);
+        setTimeout(() => {
+          btn.textContent = prev;
+          btn.classList.remove("copied");
+        }, 2000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onDone).catch(() => fallbackCopy(text, onDone));
+      } else {
+        fallbackCopy(text, onDone);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+        callback();
+      } catch (e) {
+        showToast(`Telegram မှာ ${text} ဟု ရိုက်ရှာပေးပါ`);
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Link Card များ တည်ဆောက်ခြင်း
+    const listEl = document.getElementById("linkList");
+    CONFIG.links.forEach((item) => {
+      const cleanUser = item.username.replace(/^@/, "").trim();
+      const handle = `@${cleanUser}`;
+      const tgUrl = `tg://resolve?domain=${encodeURIComponent(cleanUser)}`;
+
+      const card = document.createElement("article");
+      card.className = "card" + (item.featured ? " featured" : "");
+
+      const badgeClass = item.badgeClass ? ` ${item.badgeClass}` : "";
+      const badgeHtml = item.badge ? `<span class="badge${badgeClass}">${item.badge}</span>` : "";
+
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="icon-box">${item.icon}</div>
+          <div class="card-info">
+            <div class="card-title-row">
+              <div class="card-title">${item.title}</div>
+              ${badgeHtml}
+            </div>
+            <div class="card-sub">${item.subtitle}</div>
+            <span class="handle-tag">${handle}</span>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-open" href="${tgUrl}">✈️ Telegram ဖွင့်ရန်</a>
+          <button type="button" class="btn btn-copy">📋 Copy</button>
+        </div>
+      `;
+
+      const openBtn = card.querySelector(".btn-open");
+      openBtn.addEventListener("click", () => {
+        showToast("✈️ Telegram App ကို ဖွင့်နေပါသည်... မပွင့်ပါက Copy နှိပ်ရှာပါ");
+      });
+
+      const copyBtn = card.querySelector(".btn-copy");
+      copyBtn.addEventListener("click", () => copyText(handle, copyBtn));
+
+      listEl.appendChild(card);
+    });
+  </script>
+</body>
+</html>
