@@ -16,8 +16,6 @@
       --text: #f8f5ff;
       --muted: #bfb4d4;
       --success: #22c55e;
-      --warn-bg: rgba(245, 158, 11, 0.14);
-      --warn-border: rgba(245, 158, 11, 0.45);
     }
 
     * {
@@ -46,28 +44,10 @@
       max-width: 440px;
     }
 
-    /* TikTok / In-App Browser Warning Banner */
-    .inapp-banner {
-      display: none;
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 18px;
-      font-size: 13px;
-      color: #fde68a;
-    }
-    .inapp-banner.show {
-      display: block;
-    }
-    .inapp-banner strong {
-      color: #fff;
-    }
-
     /* Profile Header */
     .profile {
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .avatar {
       width: 88px;
@@ -97,10 +77,36 @@
     .brand-name span {
       color: var(--gold);
     }
+
+    /* Total Followers Badge for Ads */
+    .total-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #fde68a;
+      background: rgba(244, 196, 48, 0.14);
+      border: 1px solid rgba(244, 196, 48, 0.45);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Intro Box */
     .bio {
-      margin-top: 6px;
-      font-size: 13.5px;
-      color: var(--muted);
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(244, 196, 48, 0.22);
+      border-radius: 14px;
+      font-size: 13px;
+      color: #e6ddf7;
+      text-align: left;
+      line-height: 1.65;
+    }
+    .bio strong {
+      color: var(--gold);
     }
 
     /* Link Cards */
@@ -178,14 +184,34 @@
       color: var(--muted);
       margin-top: 2px;
     }
+
+    /* Handle + Followers Row */
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
     .handle-tag {
       display: inline-block;
-      margin-top: 4px;
       font-size: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       color: var(--gold);
       background: rgba(244, 196, 48, 0.1);
-      padding: 1px 7px;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .followers-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #bbf7d0;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 2px 8px;
       border-radius: 6px;
     }
 
@@ -286,15 +312,10 @@
 </head>
 <body>
   <main class="container">
-    <!-- TikTok In-App Browser တွင် ဖွင့်ပါက အလိုအလျောက် ပေါ်မည့် သတိပေးချက် -->
-    <div id="inappBanner" class="inapp-banner">
-      ⚠️ <strong>TikTok ထဲကနေ Telegram တန်းမပွင့်ရင်</strong> ညာဘက်အပေါ် <strong>⋯</strong> ကိုနှိပ်ပြီး
-      <strong>Open in browser</strong> နဲ့ ဖွင့်ပါ — သို့မဟုတ် အောက်က <strong>📋 Copy</strong> နှိပ်ပြီး Telegram Search မှာ Paste ချရှာပါ။
-    </div>
-
     <header class="profile">
       <div id="avatarBox" class="avatar">🎬</div>
       <h1 id="brandName" class="brand-name"></h1>
+      <div id="totalBadge" class="total-badge" style="display: none;"></div>
       <p id="brandBio" class="bio"></p>
     </header>
 
@@ -316,12 +337,14 @@
 
   <script>
     // =========================================================================
-    // ⚙️ CONFIG — စာသား သို့မဟုတ် Username ပြင်ချင်ရင် ဒီနေရာပဲ ပြင်ပါ
+    // ⚙️ CONFIG — စာသား၊ Followers အရေအတွက်၊ Username ပြင်ချင်ရင် ဒီနေရာပဲ ပြင်ပါ
     // =========================================================================
     const CONFIG = {
       brandTitle: "Akarizz",
       brandHighlight: "Free Channels",
-      bio: "မြန်မာစာတန်းထိုး ရုပ်ရှင်၊ ဇာတ်လမ်းတွဲနှင့် Anime Free Channel များ 🎬\nVPN မလိုဘဲ Telegram App တိုက်ရိုက်ဖွင့်နိုင်ပါသည်",
+      // မပြချင်ရင် "" ထားနိုင်သည်
+      totalFollowers: "👥 စုစုပေါင်း 117,000+ Followers",
+      bio: 'ဇာတ်ကားများကို Telegram ကနေ တဆင့် ကြည့်နိုင်ပါတယ်။ <strong>Telegram ဖွင့်ရန်</strong> ခလုတ်နှိပ်မရပါက ညာဘက်အပေါ် <strong>အစက်သုံးစက် (•••) ➔ Open in Browser</strong> နှိပ်ပြီး ဖွင့်လို့ရသလို၊ ဘေးက <strong>Copy</strong> ခလုတ်ကို နှိပ်ပြီး Telegram မှာ တိုက်ရိုက်ရှာကြည့်နိုင်ပါတယ်။ Telegram Bot နဲ့ မကြည့်တတ်ပါက <strong>ကြည့်နည်း ရှာနည်း ချနယ်</strong>မှာ ဝင်ရောက်လေ့လာလို့ ရပါတယ်။',
       // Logo ပုံထည့်ချင်ရင် Repo ထဲ logo.jpg တင်ပြီး "./logo.jpg" လို့ ရေးပါ
       logoUrl: "",
       footer: "© Akarizz • Official Free Channels",
@@ -333,6 +356,7 @@
           badgeClass: "",
           subtitle: "မြန်မာစာတန်းထိုး ရုပ်ရှင်ဇာတ်ကားများ",
           username: "akarizzmovie",
+          followers: "46,000+ Followers",
           featured: true
         },
         {
@@ -342,6 +366,7 @@
           badgeClass: "",
           subtitle: "မြန်မာစာတန်းထိုး ဇာတ်လမ်းတွဲများ",
           username: "akarizzseries",
+          followers: "35,000+ Followers",
           featured: false
         },
         {
@@ -351,6 +376,7 @@
           badgeClass: "adult",
           subtitle: "အရွယ်ရောက်ပြီးသူများအတွက် သီးသန့် Channel",
           username: "akarizzadult2",
+          followers: "17,000+ Followers",
           featured: false
         },
         {
@@ -360,6 +386,7 @@
           badgeClass: "",
           subtitle: "Anime ဇာတ်ကားနှင့် စီးရီးများ",
           username: "akarizzanime",
+          followers: "19,000+ Followers",
           featured: false
         },
         {
@@ -369,25 +396,27 @@
           badgeClass: "guide",
           subtitle: "ဇာတ်ကားရှာနည်းနှင့် ကြည့်ရှုနည်း လမ်းညွှန်",
           username: "akarizzcinema",
+          followers: "",
           featured: false
         }
       ]
     };
     // =========================================================================
 
-    // TikTok / Facebook / Instagram In-App Browser စစ်ဆေးခြင်း
-    const ua = navigator.userAgent || "";
-    if (/TikTok|BytedanceWebview|musical_ly|FBAN|FBAV|Instagram/i.test(ua)) {
-      document.getElementById("inappBanner").classList.add("show");
-    }
-
-    // Header & Logo ဖြည့်သွင်းခြင်း
+    // Header, Total Followers Badge & Logo ဖြည့်သွင်းခြင်း
     const avatarBox = document.getElementById("avatarBox");
     if (CONFIG.logoUrl) {
       avatarBox.innerHTML = `<img src="${CONFIG.logoUrl}" alt="Logo" />`;
     }
     document.getElementById("brandName").innerHTML =
       `${CONFIG.brandTitle} <span>${CONFIG.brandHighlight}</span>`;
+
+    const totalBadge = document.getElementById("totalBadge");
+    if (CONFIG.totalFollowers) {
+      totalBadge.textContent = CONFIG.totalFollowers;
+      totalBadge.style.display = "inline-flex";
+    }
+
     document.getElementById("brandBio").innerHTML = CONFIG.bio.replace(/\n/g, "<br>");
     document.getElementById("footerText").textContent = CONFIG.footer;
 
@@ -451,6 +480,9 @@
 
       const badgeClass = item.badgeClass ? ` ${item.badgeClass}` : "";
       const badgeHtml = item.badge ? `<span class="badge${badgeClass}">${item.badge}</span>` : "";
+      const followersHtml = item.followers
+        ? `<span class="followers-tag">👥 ${item.followers}</span>`
+        : "";
 
       card.innerHTML = `
         <div class="card-top">
@@ -461,7 +493,10 @@
               ${badgeHtml}
             </div>
             <div class="card-sub">${item.subtitle}</div>
-            <span class="handle-tag">${handle}</span>
+            <div class="meta-row">
+              <span class="handle-tag">${handle}</span>
+              ${followersHtml}
+            </div>
           </div>
         </div>
         <div class="actions">
