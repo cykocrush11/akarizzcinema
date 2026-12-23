@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Akarizz — Free Telegram Channels</title>
-  <meta name="description" content="Akarizz ဇာတ်ကား၊ ဇာတ်လမ်းတွဲ၊ Anime နှင့် ကြည့်နည်းရှာနည်း Telegram Free Channel လင့်ခ်များ" />
+  <meta name="description" content="Akarizz ဇာတ်ကား၊ ဇာတ်လမ်းတွဲ၊ Anime နှင့် ကြည့်နည်းရှာနည်း Telegram Free Channels လင့်ခ်များ" />
   <style>
     :root {
       --bg-1: #0d0718;
@@ -35,7 +35,7 @@
         linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
       display: flex;
       justify-content: center;
-      padding: 24px 16px 40px;
+      padding: 24px 16px 96px;
       line-height: 1.55;
     }
 
@@ -284,24 +284,26 @@
       color: rgba(191, 180, 212, 0.6);
     }
 
-    /* Toast Notification */
+    /* Toast Notification (Positioned above Netlify badge) */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 22px;
-      transform: translateX(-50%) translateY(90px);
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(20px);
       background: #171026;
       color: #fff;
       border: 1px solid var(--gold);
       padding: 10px 16px;
       border-radius: 12px;
       font-size: 13px;
+      line-height: 1.45;
       text-align: center;
-      max-width: 92vw;
+      width: max-content;
+      max-width: calc(100vw - 32px);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
       opacity: 0;
       transition: transform 0.25s ease, opacity 0.25s ease;
-      z-index: 999;
+      z-index: 99999;
       pointer-events: none;
     }
     .toast.show {
@@ -322,10 +324,10 @@
     <section id="linkList" class="links"></section>
 
     <section class="help-box">
-      <h3>💡 VPN မဖွင့်ဘဲ Telegram ဝင်နည်း</h3>
+      <h3>💡 Telegram ဝင်နည်း</h3>
       <ol>
         <li><strong>✈️ Telegram ဖွင့်ရန်</strong> ခလုတ်ကို နှိပ်ပါ (Telegram App တိုက်ရိုက်ပွင့်ပါမည်)။</li>
-        <li>တကယ်လို့ ဖုန်း Browser က မဖွင့်ပေးရင် <strong>📋 Copy</strong> ကို နှိပ်ပါ။</li>
+        <li>တကယ်လို့ TikTok Browser က မဖွင့်ပေးရင် <strong>📋 Copy</strong> ကို နှိပ်ပါ။</li>
         <li>Telegram App ဖွင့် ➔ အပေါ်ညာဘက် 🔍 Search မှာ Paste ချပြီး တန်းဝင်နိုင်ပါပြီ။</li>
       </ol>
     </section>
@@ -340,14 +342,14 @@
     // ⚙️ CONFIG — စာသား၊ Followers အရေအတွက်၊ Username ပြင်ချင်ရင် ဒီနေရာပဲ ပြင်ပါ
     // =========================================================================
     const CONFIG = {
-      brandTitle: "Akarizz",
-      brandHighlight: "Free Channels",
+      brandTitle: "ဧကရာဇ်",
+      brandHighlight: "အဆင့်မြင့်ရုပ်ရှင်ရုံ",
       // မပြချင်ရင် "" ထားနိုင်သည်
       totalFollowers: "👥 စုစုပေါင်း 117,000+ Followers",
       bio: 'ဇာတ်ကားများကို Telegram ကနေ တဆင့် ကြည့်နိုင်ပါတယ်။ <strong>Telegram ဖွင့်ရန်</strong> ခလုတ်နှိပ်မရပါက ညာဘက်အပေါ် <strong>အစက်သုံးစက် (•••) ➔ Open in Browser</strong> နှိပ်ပြီး ဖွင့်လို့ရသလို၊ ဘေးက <strong>Copy</strong> ခလုတ်ကို နှိပ်ပြီး Telegram မှာ တိုက်ရိုက်ရှာကြည့်နိုင်ပါတယ်။ Telegram Bot နဲ့ မကြည့်တတ်ပါက <strong>ကြည့်နည်း ရှာနည်း ချနယ်</strong>မှာ ဝင်ရောက်လေ့လာလို့ ရပါတယ်။',
-      // Logo ပုံထည့်ချင်ရင် Repo ထဲ logo.jpg တင်ပြီး "./logo.jpg" လို့ ရေးပါ
+      // Logo ပုံထည့်ချင်ရင် Repo / ZIP ထဲ logo.jpg ထည့်ပြီး "./logo.jpg" လို့ ရေးပါ
       logoUrl: "",
-      footer: "© Akarizz • Official Free Channels",
+      footer: "© Akarizz • Official Channels",
       links: [
         {
           icon: "🎬",
